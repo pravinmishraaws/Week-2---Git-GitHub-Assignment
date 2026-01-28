@@ -1,146 +1,251 @@
+/* =========================================================
+   LDWIT :: CYBER LAIR THEME
+   Beginner-friendly: uses the same HTML classes you already have
+   ========================================================= */
+
 /* ---------------------------
-   Base
+   Base / Theme Tokens
 ---------------------------- */
 :root {
-    --brand-900: #0b3b66;
-    /* deep navy header for better contrast */
-    --brand-700: #114a80;
-    --ink: #1f2937;
-    --muted: #6b7280;
-    --paper: #ffffff;
-    --bg: #f5f7fb;
-    --border: #e5e7eb;
-    --accent: #2563eb;
-    /* link color */
-    --accent-ink: #0b3b66;
-    --ok: #22c55e;
+  /* Cyber palette */
+  --bg: #05070d;              /* deep space */
+  --bg-2: #070a13;            /* slightly lighter */
+  --paper: rgba(10, 14, 26, 0.72); /* glass card */
+  --paper-solid: #0a0e1a;
+
+  --ink: #e7eefc;             /* main text */
+  --muted: rgba(231, 238, 252, 0.72);
+
+  --border: rgba(0, 255, 238, 0.18); /* neon cyan border */
+  --border-strong: rgba(0, 255, 238, 0.30);
+
+  --accent: #00ffee;          /* neon cyan */
+  --accent-2: #ff9966;        /* warm neon orange */
+  --accent-3: #8b5cf6;        /* purple glow */
+  --danger: #ff4d6d;
+  --ok: #22c55e;
+
+  /* Shadows / glow */
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --glow: 0 0 18px rgba(0, 255, 238, 0.22);
+
+  /* Radius */
+  --radius-lg: 16px;
+  --radius-md: 12px;
+
+  /* Font stack */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 html,
 body {
-    height: 100%;
-    margin: 0;
+  height: 100%;
+  margin: 0;
 }
 
 body {
-    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-    color: var(--ink);
-    background: var(--bg);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: radial-gradient(1200px 600px at 20% -10%, rgba(0, 255, 238, 0.10), transparent 60%),
+              radial-gradient(900px 500px at 110% 0%, rgba(255, 153, 102, 0.09), transparent 55%),
+              radial-gradient(900px 500px at 70% 120%, rgba(139, 92, 246, 0.08), transparent 55%),
+              linear-gradient(180deg, var(--bg), var(--bg-2));
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle cyber grid overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 255, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 238, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 50% 20%, rgba(0,0,0,1), rgba(0,0,0,0) 70%);
+  opacity: 0.55;
 }
 
 /* ---------------------------
    Header
 ---------------------------- */
 .site-header {
-    background: linear-gradient(180deg, var(--brand-900), var(--brand-700));
-    color: #fff;
-    padding: 2.5rem 1rem;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
+  position: relative;
+  padding: 3rem 1rem 2.25rem;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(0, 255, 238, 0.16);
+  background:
+    radial-gradient(800px 240px at 50% 0%, rgba(0, 255, 238, 0.14), transparent 60%),
+    linear-gradient(180deg, rgba(10, 14, 26, 0.95), rgba(5, 7, 13, 0.85));
+  box-shadow: var(--shadow);
+}
+
+.site-header::after {
+  /* glow stripe */
+  content: "";
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.8;
+  filter: blur(0.2px);
 }
 
 .header-inner {
-    max-width: 960px;
-    margin: 0 auto;
-    text-align: center;
+  max-width: 980px;
+  margin: 0 auto;
+  text-align: center;
 }
 
 .site-header h1 {
-    margin: 0 0 .5rem;
-    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
-    letter-spacing: .2px;
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.site-header h1::before {
+  content: "LDWIT :: ";
+  color: var(--accent);
+  text-shadow: var(--glow);
 }
 
 .cohort-line,
 .playlist-line {
-    margin: .35rem 0;
+  margin: 0.4rem 0;
+  color: rgba(231, 238, 252, 0.88);
 }
 
 .site-header a {
-    color: #fff;
-    text-decoration: underline;
-    text-underline-offset: 2px;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(0, 255, 238, 0.45);
+  padding-bottom: 1px;
 }
 
-/* Button style for playlist link */
+.site-header a:hover {
+  color: var(--accent-2);
+  border-bottom-color: rgba(255, 153, 102, 0.6);
+}
+
+/* If you ever use .btn in HTML, this will look cyber too */
 .btn {
-    display: inline-block;
-    border-radius: 999px;
-    padding: .55rem 1rem;
-    font-weight: 600;
-    text-decoration: none;
-    border: 2px solid rgba(255, 255, 255, .85);
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.6rem 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid rgba(0, 255, 238, 0.45);
+  background: rgba(0, 255, 238, 0.10);
+  color: var(--ink);
+  box-shadow: var(--glow);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 153, 102, 0.7);
+  background: rgba(255, 153, 102, 0.12);
 }
 
 .btn-light {
-    background: #ffffff;
-    border-color: #ffffff;
-    color: var(--accent-ink);
-    text-decoration: none;
+  background: rgba(0, 255, 238, 0.14);
+  border-color: rgba(0, 255, 238, 0.55);
+  color: var(--ink);
 }
 
 /* ---------------------------
-   Layout
+   Layout / Cards
 ---------------------------- */
 .container {
-    max-width: 960px;
-    margin: 2rem auto;
-    padding: 0 1rem;
+  max-width: 980px;
+  margin: 2.25rem auto;
+  padding: 0 1rem;
 }
 
 .card {
-    background: var(--paper);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.25rem 1.25rem 1.5rem;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, .05);
-    margin-bottom: 1.25rem;
+  background: linear-gradient(180deg, rgba(10, 14, 26, 0.78), rgba(10, 14, 26, 0.62));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.35rem 1.6rem;
+  box-shadow: 0 0 0 1px rgba(0, 255, 238, 0.06), 0 18px 60px rgba(0, 0, 0, 0.50);
+  backdrop-filter: blur(8px);
+  margin-bottom: 1.35rem;
 }
 
+.card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 1px rgba(0, 255, 238, 0.10), 0 22px 70px rgba(0, 0, 0, 0.55);
+}
+
+/* Section titles */
 h2 {
-    color: var(--brand-900);
-    font-size: clamp(1.2rem, 2vw, 1.4rem);
-    margin: .25rem 0 1rem;
+  margin: 0.25rem 0 1rem;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  letter-spacing: 0.4px;
+  color: var(--accent);
+  text-shadow: 0 0 14px rgba(0, 255, 238, 0.22);
+  text-transform: uppercase;
+}
+
+/* Emphasis */
+b, strong {
+  color: rgba(231, 238, 252, 0.95);
+}
+
+small {
+  color: var(--muted);
 }
 
 /* ---------------------------
-   Student form
+   Forms / Inputs (kept for compatibility)
 ---------------------------- */
 .student-form {
-    display: grid;
-    gap: .85rem;
-    grid-template-columns: 1fr 1fr;
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: 1fr 1fr;
 }
 
 .field {
-    display: grid;
-    gap: .35rem;
+  display: grid;
+  gap: 0.35rem;
 }
 
 .field label {
-    font-weight: 600;
+  font-weight: 700;
+  color: rgba(231, 238, 252, 0.92);
 }
 
 .field input {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: .6rem .75rem;
-    font-size: 1rem;
-    background: #fff;
+  border: 1px solid rgba(0, 255, 238, 0.28);
+  border-radius: 12px;
+  padding: 0.65rem 0.8rem;
+  font-size: 1rem;
+  background: rgba(5, 7, 13, 0.65);
+  color: var(--ink);
+  outline: none;
+}
+
+.field input:focus {
+  border-color: rgba(0, 255, 238, 0.7);
+  box-shadow: 0 0 0 3px rgba(0, 255, 238, 0.18);
 }
 
 @media (max-width: 720px) {
-    .student-form {
-        grid-template-columns: 1fr;
-    }
+  .student-form {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---------------------------
@@ -148,76 +253,112 @@ h2 {
 ---------------------------- */
 .notes-area,
 .answer {
-    width: 100%;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: .75rem .9rem;
-    font-size: 0.98rem;
-    background: #fff;
-    resize: vertical;
+  width: 100%;
+  border: 1px solid rgba(0, 255, 238, 0.25);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  font-size: 0.98rem;
+  background: rgba(5, 7, 13, 0.55);
+  color: var(--ink);
+  resize: vertical;
+  outline: none;
 }
 
-.steps {
-    margin: 0 0 .5rem 1rem;
-    padding-left: 1rem;
+.notes-area:focus,
+.answer:focus {
+  border-color: rgba(255, 153, 102, 0.75);
+  box-shadow: 0 0 0 3px rgba(255, 153, 102, 0.18);
 }
 
+/* Lists */
+ul {
+  margin: 0.55rem 0 1rem 1.25rem;
+}
+
+li {
+  margin: 0.35rem 0;
+  color: rgba(231, 238, 252, 0.90);
+}
+
+/* Callout blocks */
 .callout {
-    background: #f0f6ff;
-    border: 1px solid #dbeafe;
-    border-radius: 10px;
-    padding: .6rem .75rem;
-    margin: .5rem 0 .5rem;
+  background: rgba(0, 255, 238, 0.08);
+  border: 1px solid rgba(0, 255, 238, 0.22);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  margin: 0.6rem 0 0.75rem;
 }
 
 /* ---------------------------
-   Lists / Links
+   Links
 ---------------------------- */
-ul {
-    margin: .5rem 0 1rem 1.25rem;
-}
-
 a {
-    color: var(--accent);
-    text-decoration: none;
+  color: var(--accent);
+  text-decoration: none;
 }
 
 a:hover {
-    text-decoration: underline;
+  color: var(--accent-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 /* ---------------------------
-   Code Block (for blog outline)
+   Inline code and code blocks
 ---------------------------- */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+  padding: 0.12rem 0.35rem;
+  border-radius: 8px;
+  background: rgba(0, 255, 238, 0.12);
+  border: 1px solid rgba(0, 255, 238, 0.18);
+  color: rgba(231, 238, 252, 0.96);
+}
+
 .code-block {
-    background: #0f172a;
-    color: #e5e7eb;
-    border-radius: 10px;
-    padding: 1rem;
-    overflow-x: auto;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-    font-size: .9rem;
-    line-height: 1.5;
+  background: rgba(10, 14, 26, 0.85);
+  color: var(--ink);
+  border: 1px solid rgba(0, 255, 238, 0.22);
+  border-radius: 14px;
+  padding: 1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  box-shadow: var(--glow);
 }
 
 /* ---------------------------
    Helpers
 ---------------------------- */
 .muted {
-    color: var(--muted);
-    font-size: .95rem;
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
 /* ---------------------------
    Footer
 ---------------------------- */
 .site-footer {
-    text-align: center;
-    margin: 2rem auto 0;
-    padding: 1rem;
-    background: var(--brand-900);
-    color: #fff;
-    font-size: .95rem;
-    border-top-left-radius: 12px;
-    border-top-right-radius: 12px;
+  text-align: center;
+  margin: 2.5rem auto 0;
+  padding: 1.1rem 1rem;
+  background: linear-gradient(180deg, rgba(10, 14, 26, 0.95), rgba(5, 7, 13, 0.85));
+  color: rgba(231, 238, 252, 0.88);
+  font-size: 0.95rem;
+  border-top: 1px solid rgba(0, 255, 238, 0.16);
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
 }
+
+.site-footer a {
+  color: var(--accent);
+  border-bottom: 1px dashed rgba(0, 255, 238, 0.45);
+}
+
+.site-footer a:hover {
+  color: var(--accent-2);
+  border-bottom-color: rgba(255, 153, 102, 0.6);
+}
+
