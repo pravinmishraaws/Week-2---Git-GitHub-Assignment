@@ -59,3 +59,6 @@ By completing this assignment, you will:
 This assignment is part of the **DevOps for Beginners FREE Cohort** by **Pravin Mishra**.  
 For complete lectures and hands-on practice, check the YouTube playlist:  
 👉 [DevOps for Beginners – Free Playlist](https://www.youtube.com/playlist?list=PLVOdqXbCs7bX88JeUZmK4fKTq2hJ5VS89)
+
+## Contributor
+- Ganesh Vishnu Ban (Group 1)
